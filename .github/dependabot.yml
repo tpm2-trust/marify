@@ -1,0 +1,8 @@
+version: 2
+updates:
+  - package-ecosystem: "gradle"
+    directory: "/android"
+    schedule:
+      interval: "weekly"
+    # The Go core is pinned in core.properties, moved by the workspace's
+    # ./pin kira, never by Dependabot.
