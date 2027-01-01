@@ -6,7 +6,7 @@ activityCompose = "1.13.0"
 composeBom = "2026.09.00"
 lifecycle = "2.11.0"
 navigationCompose = "2.10.2"
-biometric = "1.1.0"
+biometric = "1.4.0"
 # biometric 1.1.0 pulls fragment 1.2.5, which rejects the request codes of
 # current activity-result APIs (crash on the first permission request).
 fragment = "1.9.1"
