@@ -1,15 +1,15 @@
 [versions]
 agp = "9.4.1"
 kotlin = "2.4.20"
-coreKtx = "1.19.1"
+coreKtx = "1.20.0"
 activityCompose = "1.13.0"
 composeBom = "2026.12.00"
 lifecycle = "2.11.0"
 navigationCompose = "2.10.2"
-biometric = "1.1.0"
+biometric = "1.4.0"
 # biometric 1.1.0 pulls fragment 1.2.5, which rejects the request codes of
 # current activity-result APIs (crash on the first permission request).
-fragment = "1.9.1"
+fragment = "1.9.2"
 datastore = "1.2.1"
 coroutines = "1.11.0"
 serialization = "1.11.0"
