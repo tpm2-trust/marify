@@ -21,7 +21,10 @@ here="$(cd "$(dirname "$0")/.." && pwd)"
 prop() { sed -n "s/^$1=//p" "$here/../core.properties"; }
 repo="$(prop kira.repo)"
 commit="$(prop kira.commit)"
-mobile_ver="$(prop gomobile.version)"
+# gomobile, gobind and the bind runtime at the one golang.org/x/mobile version
+# of ../tools/gomobile/go.mod (outside the workspace's go.work: GOWORK=off).
+tools="$here/../tools/gomobile"
+mobile_ver="$(GOWORK=off go -C "$tools" list -m -f '{{.Version}}' golang.org/x/mobile)"
 
 export ANDROID_HOME="${ANDROID_HOME:-$HOME/Android/Sdk}"
 if [[ -z "${ANDROID_NDK_HOME:-}" ]]; then
@@ -32,9 +35,7 @@ fi
 
 gopath="$(go env GOPATH)"
 export PATH="$gopath/bin:$PATH"
-for tool in gomobile gobind; do
-    go install "golang.org/x/mobile/cmd/$tool@$mobile_ver"
-done
+GOWORK=off go -C "$tools" install tool
 
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
