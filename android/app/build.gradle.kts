@@ -33,7 +33,9 @@ val coreCommit = file("libs/CORE_COMMIT").takeIf { it.isFile }?.readText()?.trim
 android {
     namespace = "app.marify"
     compileSdk {
-        version = release(37)
+        version = release(37) {
+            minorApiLevel = 2
+        }
     }
 
     defaultConfig {
