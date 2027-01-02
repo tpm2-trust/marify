@@ -1,8 +1,20 @@
 version: 2
 updates:
+  # The app's Gradle build: AGP, Kotlin, the foojay resolver plugin, the
+  # libraries of gradle/libs.versions.toml and the Gradle wrapper.
   - package-ecosystem: "gradle"
     directory: "/android"
     schedule:
       interval: "weekly"
     # The Go core is pinned in core.properties, moved by the workspace's
     # ./pin kira, never by Dependabot.
+  # golang.org/x/mobile (gomobile, gobind, the bind runtime) that both
+  # scripts/build-core.sh bind the core with.
+  - package-ecosystem: "gomod"
+    directory: "/tools/gomobile"
+    schedule:
+      interval: "daily"
+    groups:
+      golang-x:
+        patterns:
+          - "golang.org/x/*"
